@@ -1,5 +1,74 @@
 # @biomejs/biome
 
+## 2.3.5
+
+### Patch Changes
+
+- [#8023](https://github.com/biomejs/biome/pull/8023) [`96f3e77`](https://github.com/biomejs/biome/commit/96f3e778a38aa5f48e67eb44b545cba6330dc192) Thanks [@ematipico](https://github.com/ematipico)! - Added support Svelte syntax `{@html}`. Biome now is able to parse and format the Svelte syntax [`{@html}`](https://svelte.dev/docs/svelte/@html):
+
+  ```diff
+  -{@html   'div'}
+  +{@html 'div'}
+  ```
+
+  The contents of the expressions inside the `{@html <expression>}` aren't formatted yet.
+
+- [#8023](https://github.com/biomejs/biome/pull/8023) [`96f3e77`](https://github.com/biomejs/biome/commit/96f3e778a38aa5f48e67eb44b545cba6330dc192) Thanks [@ematipico](https://github.com/ematipico)! - Added support Svelte syntax `{@render}`. Biome now is able to parse and format the Svelte syntax [`{@render}`](https://svelte.dev/docs/svelte/@render):
+
+  ```diff
+  -{@render   sum(1, 2)   }
+  +{@render sum(1, 2)}
+  ```
+
+  The contents of the expressions inside the `{@render <expression>}` aren't formatted yet.
+
+- [#8023](https://github.com/biomejs/biome/pull/8023) [`96f3e77`](https://github.com/biomejs/biome/commit/96f3e778a38aa5f48e67eb44b545cba6330dc192) Thanks [@ematipico](https://github.com/ematipico)! - Added support Svelte syntax `{@attach}`. Biome now is able to parse and format the Svelte syntax [`{@attach}`](https://svelte.dev/docs/svelte/@attach):
+
+  ```diff
+  -<div {@attach    myAttachment   }>...</div>
+  +<div {@attach myAttachment}>...</div>
+  ```
+
+  The contents of the expressions inside the `{@attach <expression>}` aren't formatted yet.
+
+- [#8001](https://github.com/biomejs/biome/pull/8001) [`6e8a50e`](https://github.com/biomejs/biome/commit/6e8a50e720135012832e04728d6c0e38b8bb74a1) Thanks [@ematipico](https://github.com/ematipico)! - Added support Svelte syntax `{#key}`. Biome now is able to parse and format the Svelte syntax [`{#key}`](https://svelte.dev/docs/svelte/key):
+
+  ```diff
+  -{#key   expression} <div></div> {/key}
+  +{#key expression}
+  +  <div></div>
+  +{/key}
+  ```
+
+  The contents of the expressions inside the `{#key <expression>}` aren't formatted yet.
+
+- [#8023](https://github.com/biomejs/biome/pull/8023) [`96f3e77`](https://github.com/biomejs/biome/commit/96f3e778a38aa5f48e67eb44b545cba6330dc192) Thanks [@ematipico](https://github.com/ematipico)! - Added support Svelte syntax `{@const}`. Biome now is able to parse and format the Svelte syntax [`{@const}`](https://svelte.dev/docs/svelte/@const):
+
+  ```diff
+  -{@const   name = value}
+  +{@const name = value}
+  ```
+
+  The contents of the expressions inside the `{@const <expression>}` aren't formatted yet.
+
+- [#8028](https://github.com/biomejs/biome/pull/8028) [`c09e45c`](https://github.com/biomejs/biome/commit/c09e45c8670c9be0305f76cd4e443a4760daedec) Thanks [@fmajestic](https://github.com/fmajestic)! - The GitLab reporter now outputs format errors.
+
+- [#8009](https://github.com/biomejs/biome/pull/8009) [`6374b1f`](https://github.com/biomejs/biome/commit/6374b1f6da778a132adefa17e37e9857bba7091c) Thanks [@tmcw](https://github.com/tmcw)! - Fixed an edge case in the [`useArrowFunction`](https://biomejs.dev/linter/rules/use-arrow-function/) rule.
+
+  The rule no longer emits diagnostics for or offers to fix functions that reference
+  the [arguments object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments),
+  because that object is undefined for arrow functions.
+
+  **Valid example:**
+
+  ```ts
+  // Valid: this function cannot be transformed into an arrow function because
+  // arguments is not defined for arrow functions.
+  const getFirstArg = function () {
+    return arguments[0];
+  };
+  ```
+
 ## 2.3.4
 
 ### Patch Changes
